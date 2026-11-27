@@ -1,0 +1,21 @@
+# Single-cell slice of SWIFT's hydro time-step.
+# Each task lists the tasks that must complete before it can run.
+graph: hydro
+
+tasks:
+  kick1:
+    after: []
+  drift_part:
+    after: [kick1]
+  sort:
+    after: [drift_part]
+  density:
+    after: [sort]
+  ghost:
+    after: [density]
+  force:
+    after: [ghost]
+  kick2:
+    after: [force]
+  timestep:
+    after: [kick2]

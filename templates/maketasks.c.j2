@@ -1,0 +1,30 @@
+/* {{ filename }}: GENERATED from the "{{ graph.name }}" task graph. Do not edit. */
+#include "scheduler.h"
+#include "task_types.h"
+
+const char *taskID_names[task_type_count] = {
+    "none",
+{% for task in graph.tasks.values() %}
+    "{{ task.name }}",
+{% endfor %}
+};
+
+/**
+ * @brief Create the {{ graph.name }} tasks for a cell and link their dependencies.
+ *
+ * @param s The #scheduler.
+ * @param c The #cell.
+ */
+void maketasks_{{ graph.name.snake() }}(struct scheduler *s, struct cell *c) {
+
+  /* Create the tasks. */
+{% for task in graph.tasks.values() %}
+  struct task *{{ task.var }} = scheduler_addtask(
+      s, {{ task.enum }}, task_subtype_none, 0, 0, c, NULL);
+{% endfor %}
+
+  /* Add the dependencies. */
+{% for before, after in graph.edges() %}
+  scheduler_addunlock(s, {{ graph.tasks[before].var }}, {{ graph.tasks[after].var }});
+{% endfor %}
+}

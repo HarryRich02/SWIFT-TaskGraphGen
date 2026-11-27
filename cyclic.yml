@@ -1,0 +1,12 @@
+# Deliberately broken: ghost -> force -> density -> ghost is a cycle.
+graph: cyclic
+
+tasks:
+  drift_part:
+    after: []
+  density:
+    after: [drift_part, force]
+  ghost:
+    after: [density]
+  force:
+    after: [ghost]

@@ -1,0 +1,23 @@
+/* {{ filename }}: GENERATED from the "{{ graph.name }}" task graph. Do not edit. */
+#ifndef SWIFT_GEN_TASK_TYPES_H
+#define SWIFT_GEN_TASK_TYPES_H
+
+enum task_types {
+  task_type_none = 0,
+{% for task in graph.tasks.values() %}
+  {{ task.enum }},
+{% endfor %}
+  task_type_count
+};
+
+extern const char *taskID_names[task_type_count];
+
+struct scheduler;
+struct cell;
+
+#define GEN_GRAPH_NAME "{{ graph.name }}"
+#define GEN_MAKETASKS maketasks_{{ graph.name.snake() }}
+
+void maketasks_{{ graph.name.snake() }}(struct scheduler *s, struct cell *c);
+
+#endif /* SWIFT_GEN_TASK_TYPES_H */

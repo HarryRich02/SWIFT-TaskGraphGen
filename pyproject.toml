@@ -1,0 +1,13 @@
+[project]
+name = "swift-taskgraphgen-scratch"
+version = "0.0.1"
+description = "Scratch spike: YAML task graph -> SWIFT-style C via Jinja2"
+requires-python = ">=3.9"
+dependencies = ["jinja2>=3.1", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+# Pinned to match WSL Ubuntu's clang-format; versions can wrap lines differently.
+format = ["clang-format==21.1.8"]
+
+[tool.setuptools]
+py-modules = ["model", "generate"]
